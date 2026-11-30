@@ -1,63 +1,56 @@
-[Current state](STATE.md) · [Physical roadmap](docs/ROADMAP.md) · [Drone track](docs/DRONE-TRACK.md) · [Decision register](docs/REGISTERS.md) · [Optional interactive site](https://onionviolet.github.io/recoverable-flight-lab/)
-
 # Recoverable Flight Lab
 
-Build a student flight project that is impressive to watch, clear to explain, and recoverable enough to demonstrate again. Explore folding wings, aircraft-like descent, drones, flight measurement, and simulation through a series of reviewable experiments.
+A planning repo for a student rocket, glider and drone project. **Nothing here has been built or flown yet. It's plans, questions and the evidence we'd need before building.**
 
-The repository is the team’s planning surface. [User vision](USER-VISION.md) preserves the ambition; the track plans explain what would need to be learned before choosing a build.
+## Huh?
 
-## Two paths to explore
+A few of us want a university engineering project that looks impressive, that we can explain, and that we can recover and demo again. The original sketch was a 7 to 8 foot rocket whose wings fold inside the body and swing out, with the nose coming home as a glider. I'm not going to pretend that's one weekend of work, so this repo breaks it into small reviewable steps. It's for the team and our faculty advisor to argue over before anyone buys parts.
 
-| Path | What the team could show | First choice to review | Plan |
-|---|---|---|---|
-| Rocket, glider, and recovery | A wing-deployment demonstration, measured rocket flight, and a separate glider, with integration considered later | Which single achievement should come first? | [Rocket roadmap · G0](docs/ROADMAP.md#milestones) |
-| Drone flight lab | FPV, endurance, speed, mapping, or a simulated autonomy demonstration | One primary mission and at most one extension | [Drone track · D0](docs/DRONE-TRACK.md#workstreams-and-evidence-gates) |
+## The fun parts
 
-These are proposed routes. The integrated folding-wing vehicle remains an aspiration; no architecture, airframe, or simulator route is selected. The tracks can share measurement and simulation work without becoming one vehicle.
+- **Two tracks, one lab.** A rocket/glider/recovery path and a drone path (FPV, endurance, mapping, autonomy). They share measurement and simulation work but are not one vehicle.
+- **Gates, not vibes.** Each track has numbered evidence gates (G0 for rocket, D0 for drone). A gate closes on a reviewed test record, not on a render or a nice-looking card.
+- **A first-review sheet.** [`docs/G0-FIRST-ARTICLE-REVIEW.md`](docs/G0-FIRST-ARTICLE-REVIEW.md) compares three possible first demos (manual inert wings, a sensing bench, synthetic drone-log analysis), so the first meeting is "pick one" instead of "so, what are we doing?"
+- **My aspirations stay labeled as aspirations.** [`USER-VISION.md`](USER-VISION.md) keeps the original whiteboard idea verbatim, and every element is tagged with its engineering status.
+- **An optional ideaboard.** [`workspace/`](workspace/) is a spatial board with a procedural 3D model of the concept (stow the wings, cutaway, explode view), connected question cards and a logic map from question to evidence. Edits stay in your browser. Live at [onionviolet.github.io/recoverable-flight-lab](https://onionviolet.github.io/recoverable-flight-lab/).
+- **A simulator audit.** [`docs/OPEN-SOURCE-AUDIT-2026-09-08.md`](docs/OPEN-SOURCE-AUDIT-2026-09-08.md) and [`docs/SIMULATOR-DEVELOPMENT-SPEC.md`](docs/SIMULATOR-DEVELOPMENT-SPEC.md) cover whether to extend, fork or build a simulator.
+- **Safety line.** Commercial certified motors through a qualified mentor only. No custom engines, propellant recipes or ignition procedures live here.
 
-**Where we are:** G0 and D0 are open. No manufacture-ready vehicle, executed simulation, flight qualification, or project flight result exists. The next useful result is an agreed first demonstration with a budget, consenting owner, reviewer, test access route, and evidence criterion. [Current handoff](STATE.md)
+## How?
 
-## Bring one choice to the first review
+Markdown files are the plan, and they win any disagreement. [`STATE.md`](STATE.md) says where things stand, [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`docs/DRONE-TRACK.md`](docs/DRONE-TRACK.md) own the tracks, and [`docs/REGISTERS.md`](docs/REGISTERS.md) owns decisions and risks. The site in `workspace/` is a Vite app with Three.js that reads snapshots of those docs. It doesn't update decisions.
 
-1. Read [the vision](USER-VISION.md) and choose the rocket or drone track to discuss first.
-2. Use the relevant track plan to propose one demonstration and name what is outside its scope.
-3. Capture the agreed constraints, evidence criterion, and one bounded next packet in [the first-review record](docs/REGISTERS.md#first-review-record).
+## Run it
 
-The record is still unfilled. For a rocket-specific comparison, use the existing [G0 first-article review sheet](docs/G0-FIRST-ARTICLE-REVIEW.md). This reading route does not choose a mission or close a gate. Accepted decisions belong in the register and the relevant track plan. For questions or ideas from outside the team, use [the contribution guide](CONTRIBUTING.md).
+You only need to run anything if you want the ideaboard. Reading the plans needs nothing. Node 22 is what CI uses.
 
-## Explore the optional ideaboard
+1. Install and start it:
+   ```bash
+   cd workspace
+   npm ci
+   npm run dev -- --port 4174
+   ```
+2. Open http://127.0.0.1:4174.
+3. Run the checks (data, persistence, geometry, presentation and workflow tests):
+   ```bash
+   npm test
+   ```
+4. Build it, with the GitHub Pages subpath if you want the production version:
+   ```bash
+   GITHUB_PAGES=true npm run build
+   ```
 
-[Open the interactive site](https://onionviolet.github.io/recoverable-flight-lab/) to explore the spatial concept and connected ideas. It is an optional discussion aid; browser-local cards do not update the plan or establish engineering evidence. The September 29 presentation is published and live-verified, including the review tools and drone ideas. [Workspace guide](workspace/README.md) · [Planning-first decision](docs/DECISION-2026-09-21-PLANNING-FIRST.md)
+There's also a Playwright smoke test, `node tests/browser/smoke.mjs`. It needs Playwright and Chromium installed separately, and the details are in [`workspace/README.md`](workspace/README.md).
 
-## Find the supporting detail
+## Jank
 
-Start with the track plan. Open these references when a specific question needs more detail.
+- G0 and D0 are both still open. We haven't picked a first demonstration, budget, reviewer or test site, so the [first-review record](docs/REGISTERS.md#first-review-record) is blank.
+- No CAD, no prototype, no simulation of the folding vehicle, no flight results.
+- The 3D wing stow is an illustration. There's no validated folding path.
+- The site's 3D chunk is around 590 kB before gzip, and it hasn't had a full accessibility or touch pass.
 
-| Question | Owning document |
-|---|---|
-| What is current, and what blocks the next review? | [Current state](STATE.md) |
-| What did the team ask for? | [User vision](USER-VISION.md) |
-| Which achievements could be worth pursuing? | [Tentative achievement goals](docs/ACHIEVEMENT-GOALS.md) |
-| What are the rocket requirements and interfaces? | [System specification](docs/SYSTEM-SPEC.md) |
-| What evidence would support the next physical stage? | [Development roadmap](docs/ROADMAP.md) |
-| How do the drone missions and platform candidates compare? | [Drone track](docs/DRONE-TRACK.md) |
-| What should be modeled, and how would it be checked? | [Simulation plan](docs/SIMULATION-PLAN.md) |
-| Should we extend, fork, or build a simulator? | [Simulator development scope](docs/SIMULATOR-DEVELOPMENT-SPEC.md) |
-| What did the earlier tool research establish? | [Dated open-source audit](docs/OPEN-SOURCE-AUDIT-2026-09-08.md) |
-| What propulsion and recovery alternatives need review? | [Trade studies](docs/TRADE-STUDIES.md) |
-| What is decided, unresolved, or risky? | [Decision and risk register](docs/REGISTERS.md) |
-| Where do the external claims come from? | [Sources](docs/SOURCES.md) |
+Questions and ideas go through GitHub issues, see [`CONTRIBUTING.md`](CONTRIBUTING.md). Agents should start with [`AGENTS.md`](AGENTS.md).
 
-Optional-site records: [scope](docs/DIGITAL-WORKSPACE-SCOPE.md), [implementation evidence](docs/DIGITAL-WORKSPACE-IMPLEMENTATION.md), and [run/use guide](workspace/README.md). These describe software rather than physical readiness.
+## License
 
-## Working conventions
-
-Keep user aspirations distinct from accepted engineering decisions. Record each new decision with its evidence and revisit trigger.
-
-Keep geometry editable. Record units, assumptions, source versions, and measured values with every analysis. Mark illustrations and synthetic data clearly.
-
-Markdown owners are authoritative. The optional site may organize or present questions, drafts, and links, but it does not update decisions automatically. Physical gate status comes only from reviewed test records and the roadmap.
-
-Use commercial certified motors through a qualified mentor and approved launch process. This repository contains no custom engine fabrication, propellant recipes, ignition procedures, or operational ascent-guidance implementation.
-
-The repository and the earlier GitHub Pages workspace publication are authorized. This work does not verify the current public site's parity with local changes. Team membership and repository licensing remain owner decisions. Third-party software keeps its own license.
+None, all rights reserved. There's no LICENSE file yet and picking one is still on the to-do list. Three.js and Vite (both MIT) keep their own licenses.
