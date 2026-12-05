@@ -1,0 +1,7 @@
+/* Refinement pass over the shipped styles. Loaded last. */
+
+/* Type: one voice. Sans for labels and prose; mono only for measured values and ids. */
+.brand { font-size: 15px; letter-spacing: 1.6px; font-weight: 700; }
+.brand-sub { font-size: 12px; letter-spacing: .5px; margin-top: 3px; white-space: nowrap; }
+.card h2, .flow-record strong, .flow-step-heading h3, .tour-copy > h2, .inspector-body > h2 { text-wrap: balance; }
+.card p, .flow-record-summary, .flow-stage-note, .detail-lead, .detail-text, .reading-path p, dialog p, .tour-copy .detail-lead { text-wrap: pretty; }

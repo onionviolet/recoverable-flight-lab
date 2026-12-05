@@ -11,7 +11,7 @@
 
 .topbar { height: var(--shell-header); padding: 0 22px; overflow: visible; gap: 20px; }
 .brand { font-size: 12px; letter-spacing: 1.2px; }
-.brand-sub { font-size: 7px; }
+.brand-sub { font-size: 12px; }
 .top-actions { gap: 8px; }
 .top-actions > button { padding: 9px 13px; }
 .workspace-bar {
@@ -50,7 +50,7 @@
   height: 2px;
   background: #dedede;
 }
-.workspace-bar #save-state { display: block; max-width: none; margin: 0; color: #9b9b9b; font-size: 10px; }
+.workspace-bar #save-state { display: block; max-width: none; margin: 0; color: #9b9b9b; font-size: 12px; }
 .workspace-bar #save-state.warning { color: #f0c18a; }
 .rail { top: var(--shell-top); width: var(--tool-rail); padding: 20px 0; gap: 14px; }
 #viewport { top: var(--shell-top); left: var(--tool-rail); right: var(--detail-width); }
@@ -62,7 +62,7 @@
 .reading-path p { line-height: 1.7; color: #b0b0b0; }
 .reading-path nav { gap: 8px; }
 .reading-path .primary { white-space: normal; text-align: left; line-height: 1.4; }
-.status-label { font-size: 10px; padding: 4px 8px; color: #c4c4c4; border-color: #3e3e3e; }
+.status-label { font-size: 12px; padding: 4px 8px; color: #c4c4c4; border-color: #3e3e3e; }
 .record-details > summary { font-size: 12px; }
 .wide-action { width: 100%; margin: 8px 0; }
 #capture-connected { min-height: 40px; border-color: #414141; }
@@ -77,7 +77,7 @@
 .zoom-tools button { padding: 10px; }
 #project-menu { top: 42px; right: 0; max-height: calc(100dvh - 85px); overflow-y: auto; }
 #project-menu #story-edit { display: block; }
-#project-menu .menu-title { font-size: 9px; letter-spacing: .6px; color: #858585; }
+#project-menu .menu-title { font-size: 12px; letter-spacing: .6px; color: #858585; }
 #project-menu small { color: #999; }
 
 /* Logic map uses normal document flow, separate from the draggable canvas. */
@@ -89,38 +89,38 @@
 #world[hidden], #workflow[hidden] { display: none; }
 #workflow { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; padding: 35px clamp(20px, 3vw, 48px) 42px; }
 .flow-heading, .flow-tracks, .flow-key, .flow-stages, .flow-footer { max-width: 880px; margin-left: auto; margin-right: auto; }
-.flow-heading .eyebrow { font-size: 9px; color: #aaa; letter-spacing: 1px; }
+.flow-heading .eyebrow { font-size: 12px; color: #aaa; letter-spacing: 1px; }
 .flow-heading h2 { font-size: clamp(25px, 2.6vw, 38px); font-weight: 500; line-height: 1.12; letter-spacing: -1px; margin: 14px 0; max-width: 620px; }
 .flow-heading > p { color: #aaa; font-size: 13px; line-height: 1.65; margin: 0; max-width: 600px; }
 .flow-tracks { display: flex; gap: 6px; padding: 24px 0 20px; border-bottom: 1px solid var(--ui-border); }
 .flow-tracks button { font-size: 12px; padding: 9px 14px; border-radius: 6px; color: #aaa; }
 .flow-tracks [aria-pressed="true"] { background: #e5e5e5; border-color: #e5e5e5; color: #111; }
-.flow-key { font-size: 10px; line-height: 1.6; color: #929292; margin-top: 17px; margin-bottom: 26px; }
+.flow-key { font-size: 12px; line-height: 1.6; color: #929292; margin-top: 17px; margin-bottom: 26px; }
 .flow-key span { margin-right: 8px; font-size: 15px; }
 .flow-stages { list-style: none; padding: 0; }
 .flow-stage { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 18px; padding-bottom: 30px; }
 .flow-stage:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 33px; bottom: 0; border-left: 1px solid #444; }
 .flow-stage:not(:last-child)::after { content: ''; position: absolute; width: 6px; height: 6px; left: 12px; bottom: 7px; border-right: 1px solid #777; border-bottom: 1px solid #777; transform: rotate(45deg); }
-.flow-step-index { display: grid; place-items: center; width: 32px; height: 32px; background: #151515; border: 1px solid #454545; border-radius: 50%; color: #b8b8b8; font: 10px ui-monospace, monospace; }
+.flow-step-index { display: grid; place-items: center; width: 32px; height: 32px; background: #151515; border: 1px solid #454545; border-radius: 50%; color: #b8b8b8; font: 12px ui-monospace, monospace; }
 .is-missing .flow-step-index { border-style: dashed; color: #888; }
 .flow-step-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin: 6px 0 5px; }
 .flow-step-heading h3 { margin: 0; font-size: 14px; font-weight: 500; }
-.flow-step-heading > span { font-size: 10px; color: #8e8e8e; }
-.flow-stage-note { font-size: 11px; line-height: 1.6; color: #999; margin: 0 0 12px; }
+.flow-step-heading > span { font-size: 12px; color: #8e8e8e; }
+.flow-stage-note { font-size: 12px; line-height: 1.6; color: #999; margin: 0 0 12px; }
 .flow-records { display: grid; gap: 9px; }
 .flow-record { display: block; width: 100%; text-align: left; background: #101010; border: 1px solid #353535; border-radius: 8px; padding: 16px 18px; }
 .flow-record:hover { background: #191919; border-color: #777; }
 .flow-record[aria-pressed="true"] { background: #1d1d1d; border-color: #b7b7b7; box-shadow: inset 3px 0 #e5e5e5; }
-.flow-record-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #b0b0b0; font-size: 9px; }
+.flow-record-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #b0b0b0; font-size: 12px; }
 .flow-record strong { display: block; font-size: 16px; line-height: 1.4; font-weight: 500; margin: 8px 0 5px; color: #ededed; }
 .flow-record-summary { display: block; color: #aaa; font-size: 12px; line-height: 1.6; }
 .flow-gap { border: 1px dashed #3d3d3d; border-radius: 8px; padding: 15px 18px; background: #0a0a0a; }
 .flow-gap p { font-size: 12px; line-height: 1.6; color: #999; margin: 0 0 10px; }
 .flow-gap p:last-child { margin: 0; }
-.flow-gap button { font-size: 11px; color: #ddd; }
+.flow-gap button { font-size: 12px; color: #ddd; }
 .flow-footer { border-top: 1px solid var(--ui-border); padding-top: 22px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .flow-footer strong { font-size: 12px; font-weight: 500; }
-.flow-footer p { font-size: 11px; line-height: 1.6; color: #999; }
+.flow-footer p { font-size: 12px; line-height: 1.6; color: #999; }
 .flow-footer button { flex-shrink: 0; }
 
 /* Wider canvases show the entire chain as a compact, numbered flow chart. */
@@ -136,14 +136,14 @@
   .flow-stage:nth-child(3n)::before, .flow-stage:nth-child(3n)::after { display: none; }
   .flow-step-heading { margin-top: 12px; }
   .flow-step-heading h3 { font-size: 13px; }
-  .flow-step-heading > span { font-size: 9px; }
-  .flow-stage-note { min-height: 32px; font-size: 10px; margin-bottom: 9px; }
+  .flow-step-heading > span { font-size: 12px; }
+  .flow-stage-note { min-height: 32px; font-size: 12px; margin-bottom: 9px; }
   .flow-records { grid-template-columns: 1fr; }
   .flow-record { min-height: 135px; padding: 13px; }
   .flow-record strong { font-size: 14px; }
-  .flow-record-summary { font-size: 11px; }
+  .flow-record-summary { font-size: 12px; }
   .flow-gap { min-height: 135px; padding: 13px; }
-  .flow-gap p { font-size: 11px; }
+  .flow-gap p { font-size: 12px; }
   .flow-footer { margin-top: 24px; }
 }
 
@@ -155,10 +155,10 @@
 @media (max-width: 1100px) {
   :root { --detail-width: 290px; }
   .workspace-views { gap: 18px; }
-  .workspace-bar #save-state { font-size: 9px; }
+  .workspace-bar #save-state { font-size: 12px; }
   .inspector-body { padding: 24px 20px; }
   #section-nav { left: 12px; right: 12px; max-width: calc(100% - 24px); }
-  #section-nav button { padding: 8px; font-size: 10px; }
+  #section-nav button { padding: 8px; font-size: 12px; }
   #connection-controls { left: 12px; right: 12px; }
   #workflow { padding: 28px 22px; }
 }
@@ -166,15 +166,15 @@
 @media (max-width: 800px) {
   :root { --shell-header: 62px; --shell-nav: 47px; --tool-rail: 46px; --detail-height: 230px; }
   .topbar { padding: 0 12px; gap: 8px; }
-  .brand { font-size: 10px; gap: 8px; }
-  .brand-sub { font-size: 6px; letter-spacing: .3px; }
+  .brand { font-size: 12px; gap: 8px; }
+  .brand-sub { font-size: 12px; letter-spacing: .3px; }
   .brandmark { width: 30px; height: 30px; }
   .top-actions { gap: 5px; }
-  .top-actions > button, .top-actions #project-menu-toggle { padding: 8px 10px; font-size: 11px; }
+  .top-actions > button, .top-actions #project-menu-toggle { padding: 8px 10px; font-size: 12px; }
   .workspace-bar { padding: 0 12px; gap: 8px; }
   .workspace-views { gap: 16px; }
-  .workspace-views button, .workspace-views #tour-start, .workspace-views #review-desk { font-size: 11px; }
-  .workspace-bar #save-state { max-width: 110px; font-size: 9px; line-height: 1.4; text-align: right; }
+  .workspace-views button, .workspace-views #tour-start, .workspace-views #review-desk { font-size: 12px; }
+  .workspace-bar #save-state { max-width: 110px; font-size: 12px; line-height: 1.4; text-align: right; }
   .rail { gap: 12px; padding-top: 16px; }
   .rail-button { width: 32px; }
   #viewport { right: 0; bottom: var(--detail-height); }
@@ -196,7 +196,7 @@
   .flow-heading h2 { font-size: 27px; }
   .flow-stage { column-gap: 12px; }
   .flow-tracks { gap: 5px; }
-  .flow-tracks button { padding: 9px 10px; font-size: 11px; }
+  .flow-tracks button { padding: 9px 10px; font-size: 12px; }
   .flow-record { padding: 14px; }
   .flow-active .rail #connect { display: none; }
   .tour-active #viewport { bottom: min(330px, 45dvh); }
@@ -206,7 +206,7 @@
 @media (max-width: 480px) {
   .brand > span:last-child { display: none; }
   .workspace-views { gap: 13px; min-width: 0; overflow-x: auto; flex: 1; }
-  .workspace-bar #save-state { display: block; flex-shrink: 0; max-width: 68px; font-size: 8px; line-height: 1.35; }
+  .workspace-bar #save-state { display: block; flex-shrink: 0; max-width: 68px; font-size: 12px; line-height: 1.35; }
   #workflow { padding: 22px 14px 30px; }
   .flow-heading h2 { font-size: 25px; }
   .flow-heading > p { font-size: 12px; }
@@ -217,9 +217,9 @@
   .flow-stage:not(:last-child)::before { left: 12px; top: 28px; }
   .flow-stage:not(:last-child)::after { left: 9px; }
   .flow-record strong { font-size: 14px; }
-  .flow-key { font-size: 9px; }
+  .flow-key { font-size: 12px; }
   #connection-controls #line-help { display: none; }
-  .zoom-tools button { padding: 7px; font-size: 10px; }
+  .zoom-tools button { padding: 7px; font-size: 12px; }
 }
 
 /* Planning routes sit above optional board tools without changing saved records. */
@@ -235,7 +235,7 @@ dialog.entry-disclaimer { max-height: calc(100dvh - 24px); overflow-y: auto; }
  .topbar { gap: 8px; padding-inline: 10px; }
  .top-actions { gap: 3px; }
  .top-actions > button { padding-inline: 8px; }
- .plans-link { font-size: 10px; padding-inline: 3px; }
+ .plans-link { font-size: 12px; padding-inline: 3px; }
 }
 
 dialog.planning-dialog { width: min(880px, calc(100vw - 40px)); max-width: 880px; }
