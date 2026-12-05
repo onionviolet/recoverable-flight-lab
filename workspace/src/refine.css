@@ -71,8 +71,9 @@ dl.gloss dd { margin: 0; color: #b8b8b8; font-size: 12px; line-height: 1.5; }
 }
 dialog .eyebrow { padding-right: 44px; }
 
-/* Focus: rings for keyboard use, no box on headings the page focuses after a mouse click. */
-[data-input="pointer"] [tabindex="-1"]:focus { outline: none; }
+/* Focus: rings for keyboard use. Headings the page focuses itself (tabindex -1) never draw a box, including on first load before any input. */
+[data-input="pointer"] [tabindex="-1"]:focus,
+:is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }
 .card-content:focus-visible { outline: 2px solid #fff; outline-offset: -5px; background: #ffffff08; }
 .card:focus-within { border-color: #9a9a9a; }
 .flow-record:focus-visible, .board-section-heading:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
