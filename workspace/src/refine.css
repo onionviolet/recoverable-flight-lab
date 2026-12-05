@@ -70,3 +70,21 @@ dl.gloss dd { margin: 0; color: #b8b8b8; font-size: 12px; line-height: 1.5; }
   #project-menu { position: fixed; top: calc(var(--shell-header) - 6px); left: calc(var(--tool-rail) + 10px); right: 10px; width: auto; max-height: calc(100dvh - var(--shell-header)); }
 }
 dialog .eyebrow { padding-right: 44px; }
+
+/* Focus: rings for keyboard use, no box on headings the page focuses after a mouse click. */
+[data-input="pointer"] [tabindex="-1"]:focus { outline: none; }
+.card-content:focus-visible { outline: 2px solid #fff; outline-offset: -5px; background: #ffffff08; }
+.card:focus-within { border-color: #9a9a9a; }
+.flow-record:focus-visible, .board-section-heading:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* One control style: 1px border, 6px radius, 12px text, shared border colour and one active state. */
+:root { --ctl-line: #474747; --line: #3a3a3a; }
+button, input, select, textarea { border-radius: 6px; }
+#board-dock #section-nav button, #board-dock #connection-controls button, .model-toolbar button, .model-toolbar button:first-child { border-color: var(--ctl-line); }
+.zoom-tools { gap: 6px; padding: 0; border: 0; background: none; box-shadow: none; }
+.zoom-tools button { padding: 8px 12px; border: 1px solid var(--ctl-line); border-radius: 6px; background: #101010; font-size: 12px; }
+.zoom-tools button:hover { background: #252525; border-color: #666; }
+.zoom-tools span { min-width: 44px; color: #d0d0d0; }
+.flow-tracks button, .review-tabs button { border: 1px solid var(--ctl-line); border-radius: 6px; padding: 8px 14px; font-size: 12px; }
+.flow-tracks [aria-pressed="true"] { background: #282828; border-color: #686868; color: #fff; }
+.rail .rail-button.active { border-color: #686868; }

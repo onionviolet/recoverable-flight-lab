@@ -47,7 +47,7 @@ export function workflowMarkup(project, trackId, selectedId) {
             <div class="flow-records">
               ${step.records.map(record => `
                 <button class="flow-record" data-flow-record="${escape(record.id)}" aria-pressed="${record.id === selectedId}">
-                  <span class="flow-record-top"><span>${escape(record.id === 'evidence' ? 'Documents only · no test result' : statuses[step.key])}</span><span aria-hidden="true">↗</span></span>
+                  <span class="flow-record-top"><span>${escape(record.id === 'evidence' ? 'Documents only · no test result' : statuses[step.key])}</span></span>
                   <strong>${escape(displayText(record, 'title'))}</strong>
                   <span class="flow-record-summary">${escape(displayText(record, 'summary'))}</span>
                 </button>`).join('')}
@@ -58,7 +58,7 @@ export function workflowMarkup(project, trackId, selectedId) {
     </ol>
     <footer class="flow-footer">
       <div><strong>Take one question to the next session.</strong><p>A connected record is a place to think, not a completed milestone.</p></div>
-      <button data-flow-review>Open review desk ↗</button>
+      <button data-flow-review>Open review desk</button>
     </footer>`;
 }
 
@@ -71,7 +71,7 @@ function prerequisiteFor(project, trackId, key, selectedId) {
 }
 
 function missingStep(project, trackId, key, selectedId) {
-  if (key === 'evidence') return '<div class="flow-gap"><p>No evidence record is connected to a decision in this track.</p><button data-flow-record="evidence">Read the current evidence status ↗</button></div>';
+  if (key === 'evidence') return '<div class="flow-gap"><p>No evidence record is connected to a decision in this track.</p><button data-flow-record="evidence">Read the current evidence status</button></div>';
   if (key === 'module') return '<p class="flow-gap">This module is missing from the board.</p>';
   const target = prerequisiteFor(project, trackId, key, selectedId);
   const draft = workflowDraft(project, trackId, key, selectedId);
