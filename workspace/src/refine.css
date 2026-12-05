@@ -12,7 +12,7 @@ dialog.entry-disclaimer { text-align: center; padding: clamp(28px, 5vw, 56px); }
 .entry-disclaimer .entry-ambition { margin: 22px auto 26px; max-width: 18em; color: #fff; font-size: clamp(28px, 5.2vw, 50px); font-weight: 650; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .entry-disclaimer h2 { margin: 0 0 6px; font-size: 14px; font-weight: 650; line-height: 1.4; letter-spacing: .08em; color: #c9c9c9; }
 .entry-disclaimer .warning-main { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: .08em; color: #b4b4b4; }
-.entry-disclaimer .warning-context { max-width: 640px; margin: 24px auto 16px; font-size: 15px; line-height: 1.6; color: #c4c4c4; }
+.entry-disclaimer .warning-context { max-width: 36em; margin: 24px auto 16px; font-size: 15px; line-height: 1.6; color: #c4c4c4; }
 .entry-disclaimer #enter-board { margin-top: 10px; }
 abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
 
@@ -88,3 +88,16 @@ button, input, select, textarea { border-radius: 6px; }
 .flow-tracks button, .review-tabs button { border: 1px solid var(--ctl-line); border-radius: 6px; padding: 8px 14px; font-size: 12px; }
 .flow-tracks [aria-pressed="true"] { background: #282828; border-color: #686868; color: #fff; }
 .rail .rail-button.active { border-color: #686868; }
+
+/* Claim-status stamp: both lines stay readable. Logic map heading balances its wrap. */
+.draft-stamp { font-size: 12px; }
+.draft-stamp span { font-size: 12px; letter-spacing: .8px; }
+.flow-heading h2 { text-wrap: balance; }
+.flow-heading > p { max-width: 60ch; }
+
+/* Canvas footer docks to the bottom edge, like the bar above, instead of floating over cards. */
+.canvas-footer { left: 0; right: 0; bottom: 0; padding: 8px 20px; background: #050505; border-top: 1px solid var(--ui-border); pointer-events: auto; z-index: 8; }
+.canvas-hint { padding: 0; background: none; color: #bdbdbd; font-size: 12px; }
+@media (max-width: 800px) { .canvas-footer { left: 0; right: 0; bottom: 0; padding: 6px 8px; background: #050505; justify-content: flex-end; } }
+.review-tabs { display: flex; gap: 6px; margin: 18px 0 4px; }
+.review-tabs button.active, .review-tabs button[aria-pressed="true"] { background: #282828; border-color: #686868; color: #fff; }

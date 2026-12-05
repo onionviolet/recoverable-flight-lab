@@ -110,7 +110,7 @@
 .flow-records { display: grid; gap: 9px; }
 .flow-record { display: block; width: 100%; text-align: left; background: #101010; border: 1px solid #353535; border-radius: 8px; padding: 16px 18px; }
 .flow-record:hover { background: #191919; border-color: #777; }
-.flow-record[aria-pressed="true"] { background: #1d1d1d; border-color: #b7b7b7; box-shadow: inset 3px 0 #e5e5e5; }
+.flow-record[aria-pressed="true"] { background: #1d1d1d; border-color: #e5e5e5; box-shadow: 0 0 0 1px #e5e5e5; }
 .flow-record-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #b0b0b0; font-size: 12px; }
 .flow-record strong { display: block; font-size: 16px; line-height: 1.4; font-weight: 500; margin: 8px 0 5px; color: #ededed; }
 .flow-record-summary { display: block; color: #aaa; font-size: 12px; line-height: 1.6; }

@@ -29,7 +29,6 @@ export function workflowMarkup(project, trackId, selectedId) {
   const flow = buildWorkflow(project, trackId);
   return `
     <header class="flow-heading">
-      <div class="eyebrow">FROM IDEA TO EVIDENCE</div>
       <h2>What would make this idea work?</h2>
       <p>Follow a question through the board. Empty steps show where the reasoning still needs work.</p>
     </header>

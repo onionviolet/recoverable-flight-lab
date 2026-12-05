@@ -157,14 +157,14 @@ document.addEventListener('keydown',e=>{const section=e.target.closest('[data-dr
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dialog').open)return;if(e.key==='Escape'){if(tour>=0){endTour();return;}if(story>=0)$('#story-exit').click();if(workspaceView==='flow'){openWorkspace('board');$('#workspace-board').focus();return;}setMode('board');$('#outline').hidden=true;}if(e.target.matches('input,textarea,select'))return;if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();$(e.shiftKey?'#redo':'#undo').click();}if(e.target.matches('.outline-item')&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();(e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling)?.focus();}});
 window.addEventListener('storage',e=>{if(e.key===KEY){storageError='Another tab changed this board. Export your copy, then reload.';status();toast(storageError);}});window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 // Board text stays readable: the canvas does not zoom out below this. Phones keep the model whole instead.
-const minZoom=()=>innerWidth<=800?.6:.85;
+const minZoom=()=>innerWidth<=800?.6:.92;
 // The docked section and connection bar sits above the canvas. Its height is a constant when the bar is hidden (Logic map, tour).
 const dockInset=()=>(($('#board-dock')?.offsetHeight)||(innerWidth<=800?46:58))+14;
-function fitBounds(bounds,anchorX=null){
+function fitBounds(bounds,anchorX=null,trim=0){
  const w=$('#viewport').clientWidth,h=$('#viewport').clientHeight,top=dockInset(),bottom=innerWidth<=800?120:70,usable=Math.max(80,h-top-bottom);
  const z=Math.max(minZoom(),Math.min(.95,(w-32)/bounds.w,usable/bounds.h));
  const x=anchorX!==null?w/2-anchorX*z:(innerWidth<=800?16:14)-bounds.x*z;
- const y=bounds.h*z>usable?top-bounds.y*z:top+(usable-bounds.h*z)/2-bounds.y*z;
+ const cut=bounds.h*z>usable?Math.min(trim,(bounds.h*z-usable)/z):0,y=bounds.h*z>usable?top-(bounds.y+cut)*z:top+(usable-bounds.h*z)/2-bounds.y*z;
  return {x,y,z};
 }
 function syncSectionNav(){
@@ -176,7 +176,9 @@ function syncSectionNav(){
 }
 // On phones the vehicle drawing is centered; elsewhere sections align to the left edge.
 const vehicleAnchor=()=>innerWidth<=800?683:null;
-function initialView(){return fitBounds(sectionBounds(project.records,'vehicle'),vehicleAnchor());}
+// Where the vehicle section is taller than the screen, scroll past its heading band so the 3D controls stay in view.
+const vehicleTrim=()=>innerWidth<=800?0:84;
+function initialView(){return fitBounds(sectionBounds(project.records,'vehicle'),vehicleAnchor(),vehicleTrim());}
 if(!hasSavedBoard&&!loadBlocked){organizeBoard(project.records);project.layoutVersion=3;project.view=initialView();}render();model?.select(selected);status();
 // Phones open on the Logic map (a single column that reads in order); the Board stays one tap away. The inspector starts collapsed.
 if(innerWidth<=800){$('#inspector').classList.add('collapsed');renderInspector();openWorkspace('flow');}
@@ -208,7 +210,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.project-menu-wrap')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#project-menu').hidden){$('#project-menu').hidden=true;$('#project-menu-toggle').setAttribute('aria-expanded','false');$('#project-menu-toggle').focus();}});
 $('#line-filter').onchange=lines;
 $('#line-help').onclick=()=>dialog('<div class="eyebrow">READING THE BOARD</div><h2>Every line says something.</h2><p>A line connects two cards. The label explains their relationship; the arrow points from the subject to the thing it refers to.</p><div class="connection-example">Packaging question <b>→ asks about →</b> Wing module</div><div class="connection-example">Mockup experiment <b>→ tests →</b> Packaging hypothesis</div><p>These are project relationships, not electrical wires, separation paths, or proof that a test succeeded. Select a card to see only its connections. Choose All connections for the wider picture.</p><p>To add a relationship, select a card and choose Connect an idea. Moving cards changes the layout, not their meaning.</p>');
-function showSection(id){openWorkspace('board');const b=sectionBounds(project.records,id);if(!b)return;setMode('board');project.view=fitBounds(b,id==='vehicle'?vehicleAnchor():null);view();save();document.querySelectorAll('[data-section]').forEach(button=>{const active=button.dataset.section===id;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});}
+function showSection(id){openWorkspace('board');const b=sectionBounds(project.records,id);if(!b)return;setMode('board');project.view=fitBounds(b,id==='vehicle'?vehicleAnchor():null,id==='vehicle'?vehicleTrim():0);view();save();document.querySelectorAll('[data-section]').forEach(button=>{const active=button.dataset.section===id;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});}
 document.addEventListener('click',e=>{const section=e.target.closest('[data-section]');if(section)showSection(section.dataset.section);const edge=e.target.closest('[data-edge]');if(edge){const item=project.edges.find(n=>n.id===edge.dataset.edge);if(!item)return;const a=project.records.find(r=>r.id===item.from),b=project.records.find(r=>r.id===item.to);dialog(`<div class="eyebrow">CONNECTION</div><h2>${esc(edgeLabel(item))}</h2><p><strong>${esc(displayText(a,'title'))}</strong> ${esc(edgeLabel(item))} <strong>${esc(displayText(b,'title'))}</strong>.</p><p>This is an explicit project relationship. It stays connected when either card moves.</p><button id="edge-source">Open starting card</button><button id="edge-target" class="primary">Open linked card</button>`);$('#edge-source').onclick=()=>{$('#dialog').close();select(a.id);focusSelected();};$('#edge-target').onclick=()=>{$('#dialog').close();select(b.id);focusSelected();};}});
 $('#connections').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('[data-edge]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 $('#organize').onclick=()=>{change(()=>{organizeBoard(project.records);project.layoutVersion=3;});showSection('vehicle');toast('Cards organized into five sections. Undo restores the previous positions.');};
