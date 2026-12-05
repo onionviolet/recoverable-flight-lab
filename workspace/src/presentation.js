@@ -64,3 +64,18 @@ export function contextStep(record){
  if(original&&!original.locked&&['title','summary','detail'].some(key=>record[key]!==original[key]))return {label:'Edited proposal',explain:'Your current wording is shown above and in the full record. Follow its saved connections or open the logic map to see how it fits.'};
  return steps[record.id]||{label:record.claim==='proposal'?'Local proposal':'Project record',explain:'Read this record, then use its saved relationships or the project index for wider context.'};
 }
+
+// Definitions come only from the repo's Markdown (docs/ROADMAP.md, docs/DRONE-TRACK.md). Attributions stay with the source.
+export const glossary={
+ G0:'The rocket and recovery track’s first gate, Scope: mission sheet, mass estimate, budget, and mentor and site route.',
+ D0:'The drone track’s first gate, Mission: pick one primary mission and at most one extension.',
+ gate:'A checkpoint that stays open until its exit evidence is linked to a dated review with a named reviewer.',
+ Stallion:'Flightory describes it as a modular 3D-printed twin-motor fixed-wing UAV. Here it is a reference study first.',
+ 'NX-2':'Neuronautics presents it as a high-aspect-ratio, modular 3D-printed flying wing. Here it is a reference first.'
+};
+const glossPatterns=[['G0',/\bG0\b/],['D0',/\bD0\b/],['gate',/\bgates?\b/i],['Stallion',/Stallion/],['NX-2',/Neuronaut|NX-2/]];
+export function glossFor(text){return glossPatterns.filter(([,pattern])=>pattern.test(text)).map(([term])=>term);}
+export function glossHtml(terms){
+ const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return terms.length?`<dl class="gloss" aria-label="Terms used here">${terms.map(term=>`<div><dt>${esc(term)}</dt><dd>${esc(glossary[term])}</dd></div>`).join('')}</dl>`:'';
+}

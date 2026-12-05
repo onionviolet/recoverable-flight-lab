@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newProject,validateProject} from '../src/data.js';
-import {displayText,matchesRecord,edgeLabel,contextStep,humanCriteria} from '../src/presentation.js';
+import {displayText,matchesRecord,edgeLabel,contextStep,humanCriteria,glossFor,glossHtml,glossary} from '../src/presentation.js';
 test('human criteria preserve the original team goals without engineering corrections',()=>{
  assert.equal(humanCriteria.length,6);
  assert.ok(humanCriteria.some(item=>/visually impressive/.test(item)));
@@ -61,4 +61,12 @@ test('drone paths separate platform, FPV, speed evidence, and mission choice',()
  assert.equal(contextStep(byId('fpv-question')).draftType,'hypothesis');
  assert.equal(contextStep(byId('speed-question')).draftRelationship,'from-new:investigates');
  assert.equal(contextStep(byId('mission-question')).draftType,'decision');
+});
+
+test('glossary terms come from the repo plans and match only where used',()=>{
+ assert.deepEqual(glossFor('G0 and D0 are open gates'),['G0','D0','gate']);
+ assert.deepEqual(glossFor('Which drone mission is worth proving?'),[]);
+ assert.ok(glossary.Stallion.startsWith('Flightory describes'),'manufacturer claims keep their attribution');
+ assert.match(glossHtml(['G0']),/<dt>G0<\/dt><dd>/);
+ assert.equal(glossHtml([]),'');
 });

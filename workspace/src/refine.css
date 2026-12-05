@@ -5,3 +5,27 @@
 .brand-sub { font-size: 12px; letter-spacing: .5px; margin-top: 3px; white-space: nowrap; }
 .card h2, .flow-record strong, .flow-step-heading h3, .tour-copy > h2, .inspector-body > h2 { text-wrap: balance; }
 .card p, .flow-record-summary, .flow-stage-note, .detail-lead, .detail-text, .reading-path p, dialog p, .tour-copy .detail-lead { text-wrap: pretty; }
+
+/* First visit: the ambition leads, the disclaimers stay legible but quiet. */
+dialog.entry-disclaimer { text-align: center; padding: clamp(28px, 5vw, 56px); }
+.entry-disclaimer .warning-label { font-size: 12px; font-weight: 600; letter-spacing: .6px; color: #a8a8a8; }
+.entry-disclaimer .entry-ambition { margin: 22px auto 26px; max-width: 18em; color: #fff; font-size: clamp(28px, 5.2vw, 50px); font-weight: 650; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.entry-disclaimer h2 { margin: 0 0 6px; font-size: 14px; font-weight: 650; line-height: 1.4; letter-spacing: .08em; color: #c9c9c9; }
+.entry-disclaimer .warning-main { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: .08em; color: #b4b4b4; }
+.entry-disclaimer .warning-context { max-width: 640px; margin: 24px auto 16px; font-size: 15px; line-height: 1.6; color: #c4c4c4; }
+.entry-disclaimer #enter-board { margin-top: 10px; }
+abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+
+/* A persistent, quiet statement of claim status sits under the workspace bar on every view. */
+:root { --shell-strip: 30px; --shell-top: calc(var(--shell-header) + var(--shell-nav) + var(--shell-strip)); }
+.concept-strip { height: var(--shell-strip); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px; border-bottom: 1px solid var(--ui-border); background: #050505; font-size: 12px; position: relative; z-index: 9; }
+.concept-note { color: #e4e4e4; font-weight: 600; white-space: nowrap; }
+.concept-strip #save-state { display: block; max-width: none; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: #b8b8b8; font-size: 12px; line-height: 1.4; text-align: right; white-space: nowrap; }
+.concept-strip #save-state.warning { color: #f0c18a; }
+@media (max-width: 800px) { .concept-strip { padding: 0 12px; } }
+
+/* Terms, glossed at first use with definitions from the repo's Markdown. */
+dl.gloss { display: grid; gap: 8px; margin: 14px 0; padding: 12px 14px; border: 1px solid #2f2f2f; border-radius: 6px; background: #0a0a0a; text-align: left; }
+dl.gloss > div { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 10px; }
+dl.gloss dt { color: #ededed; font-weight: 650; font-size: 12px; }
+dl.gloss dd { margin: 0; color: #b8b8b8; font-size: 12px; line-height: 1.5; }

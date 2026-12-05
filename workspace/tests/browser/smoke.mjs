@@ -11,10 +11,16 @@ const errors=[];
 const page=await context.newPage();
 page.on('pageerror',error=>errors.push(error.message));
 
+// The entry warning shows once per browser; Start here follows it. Close whichever intro dialog is open.
+async function skipIntro(target=page){
+ await target.locator('#inspect:enabled').waitFor();
+ for(let i=0;i<2;i++){
+  if(await target.evaluate(()=>document.querySelector('#dialog').open)){await target.keyboard.press('Escape');await target.waitForTimeout(150);}
+ }
+}
 async function enter(){
  await page.goto(base);
- await page.locator('#enter-board').click();
- await page.locator('#inspect:enabled').waitFor();
+ await skipIntro();
 }
 async function newQuestion(title){
  await page.locator('#quick-add').click();
@@ -36,7 +42,7 @@ try{
  await enter();
  await newQuestion('Browser check: keep my question');
  await page.reload();
- await page.locator('#enter-board').click();
+ await skipIntro();
  let saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
  assert.ok(saved.records.some(record=>record.title==='Browser check: keep my question'));
 
@@ -58,7 +64,7 @@ try{
   }
   localStorage.setItem(key,JSON.stringify(validateProject(project)));
  },key);
- await page.reload();await page.locator('#enter-board').click();
+ await page.reload();await skipIntro();
  await page.locator('#workflow-view').click();
  await page.locator('[data-flow-track="nose"]').click();
  assert.equal(await page.locator('[data-flow-add="experiment"]').count(),0);
@@ -91,11 +97,11 @@ try{
  assert.ok(tourBoard.view.z>=.25&&tourBoard.view.z<=1.6);
  const imported=await context.newPage();
  imported.on('pageerror',error=>errors.push(error.message));
- await imported.goto(base);await imported.locator('#enter-board').click();
+ await imported.goto(base);await skipIntro(imported);
  await imported.locator('#file-input').setInputFiles({name:'board.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(tourBoard))});
  await imported.locator('#replace').click();
  assert.match(await imported.locator('#toast').innerText(),/Imported board saved/);
- await imported.reload();await imported.locator('#enter-board').click();
+ await imported.reload();await skipIntro(imported);
  assert.match(await imported.locator('#save-state').innerText(),/Saved on this device/);
  const roundtrip=await imported.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
  assert.deepEqual(roundtrip.records,tourBoard.records);
