@@ -102,3 +102,12 @@ button, input, select, textarea { border-radius: 6px; }
 @media (max-width: 800px) { .canvas-footer { left: 0; right: 0; bottom: 0; padding: 6px 8px; background: #050505; justify-content: flex-end; } }
 .review-tabs { display: flex; gap: 6px; margin: 18px 0 4px; }
 .review-tabs button.active, .review-tabs button[aria-pressed="true"] { background: #282828; border-color: #686868; color: #fff; }
+
+/* Follow-up pass: save state is a real button, so give it a hit area; phone toolbars keep one line per label. */
+.concept-strip #save-state, .workspace-bar #save-state { min-height: 28px; display: inline-flex; align-items: center; }
+@media (max-width: 800px) {
+  .model-toolbar button, .zoom-tools button { white-space: nowrap; padding-inline: 6px; }
+  .zoom-tools { gap: 4px; flex-wrap: nowrap; }
+  .zoom-tools span { min-width: 36px; text-align: center; }
+  .model-toolbar.mobile-model-controls { gap: 4px; }
+}

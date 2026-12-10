@@ -36,6 +36,8 @@ export function connectionGeometry(a,b){
  if(horizontal){const right=bc.x>=ac.x;start={x:right?a.x+a.w:a.x,y:ac.y};end={x:right?b.x:b.x+b.w,y:bc.y};const bend=Math.max(45,Math.abs(end.x-start.x)/2);c1={x:start.x+(right?bend:-bend),y:start.y};c2={x:end.x+(right?-bend:bend),y:end.y};}
  else{const down=bc.y>=ac.y;start={x:ac.x,y:down?a.y+a.h:a.y};end={x:bc.x,y:down?b.y:b.y+b.h};const bend=Math.max(45,Math.abs(end.y-start.y)/2);c1={x:start.x,y:start.y+(down?bend:-bend)};c2={x:end.x,y:end.y+(down?-bend:bend)};}
  const mid={x:(start.x+3*c1.x+3*c2.x+end.x)/8,y:(start.y+3*c1.y+3*c2.y+end.y)/8};
- return {path:`M ${start.x} ${start.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${end.x} ${end.y}`,mid,start,end};
+ // Label position: near the target end of a sideways link so a fan of links from one card does not stack its labels at the origin.
+ const t=horizontal?.66:.5,u=1-t,label={x:u*u*u*start.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*end.x,y:u*u*u*start.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*end.y};
+ return {path:`M ${start.x} ${start.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${end.x} ${end.y}`,mid,label,start,end};
 }
 export const relationshipLabels={contains:'contains',concerns:'asks about',investigates:'explores',tests:'tests',informs:'informs',supports:'supports',requires:'requires',resolves:'addresses'};
