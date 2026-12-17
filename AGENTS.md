@@ -12,6 +12,10 @@ Persist accepted decisions in their existing owner. Preserve verbatim user visio
 
 Updated: 2026-09-29.
 
+## Notes stay local
+
+This repository is public, and players, users and contributors don't need working notes. Keep new research, audits, agent briefs, prompts and handoffs in `.local/`, which Git ignores. Track only what someone needs to use, build or contribute to the project, plus the current status and accepted decisions. Never publish Discord message links, or say what a community member said.
+
 ## Verify
 
 `cd workspace && npm test`. For build-affecting changes, also run `npm run build`, which runs `scripts/update-sources.mjs` first.
